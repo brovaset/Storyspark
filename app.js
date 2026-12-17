@@ -33,17 +33,19 @@ app.get("/api/lookup", async (req, res) => {
 
 // Person 1: turn a story into 3 posts
 app.post("/api/generate", async (req, res) => {
-  const { story } = req.body;
-  if (!story) return res.status(400).json({ error: "Story is required" });
+  const { mode, story, items } = req.body;
+  if (mode === "need" ? !items : !story) return res.status(400).json({ error: "Story or items are required" });
   try {
     const msg = await client.messages.create({
       model: "claude-sonnet-5-5",
-      max_tokens: 1000,
+      max_tokens: 1500,
       messages: [{ role: "user", content: buildPrompt(req.body) }],
     });
-    const text = msg.content[0].text;
+    const text = msg.content.map((b) => b.text || "").join("");
     const json = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
-    res.json(JSON.parse(json));
+    const posts = JSON.parse(json);
+    if (!posts.instagram || !posts.facebook || !posts.linkedin) throw new Error("Missing a platform in AI reply");
+    res.json(posts);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Something went wrong" });

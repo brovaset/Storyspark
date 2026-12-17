@@ -1,4 +1,4 @@
-# ✨ StorySpark
+# StorySpark
 
 Nonprofits have amazing stories but no time to tell them. StorySpark turns one sentence into ready-to-post updates for Instagram, Facebook, and LinkedIn, each with a real donate link from Every.org.
 

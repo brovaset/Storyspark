@@ -3,77 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StorySpark</title>
+  <title>StorySpark — A writing studio for neighborhood nonprofits</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Floating background shapes -->
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
-
-  <header class="hero">
-    <div class="hero-text">
-      <span class="pill">❤️ Season of Giving Hackathon</span>
-      <h1>Story<span class="spark">Spark</span> ✨</h1>
-      <p>Nonprofits have amazing stories but no time to tell them.<br />
-        Turn <strong>one sentence</strong> into <strong>3 ready-to-post updates</strong>, each with a real donate link.</p>
-    </div>
-
-    <!-- Hero graphic: one story becomes three posts -->
-    <svg class="hero-art" viewBox="0 0 320 220" aria-hidden="true">
-      <defs>
-        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff6b35"/><stop offset="1" stop-color="#f7c948"/></linearGradient>
-      </defs>
-      <rect x="20" y="80" width="90" height="60" rx="12" fill="#fff" stroke="url(#g1)" stroke-width="3"/>
-      <rect x="32" y="94" width="60" height="6" rx="3" fill="#ffd6c2"/>
-      <rect x="32" y="106" width="66" height="6" rx="3" fill="#ffd6c2"/>
-      <rect x="32" y="118" width="40" height="6" rx="3" fill="#ffd6c2"/>
-      <path d="M115 110 C150 110 150 40 190 40" stroke="url(#g1)" stroke-width="3" fill="none" stroke-dasharray="6 6" class="flow"/>
-      <path d="M115 110 L190 110" stroke="url(#g1)" stroke-width="3" fill="none" stroke-dasharray="6 6" class="flow"/>
-      <path d="M115 110 C150 110 150 180 190 180" stroke="url(#g1)" stroke-width="3" fill="none" stroke-dasharray="6 6" class="flow"/>
-      <circle cx="140" cy="110" r="14" fill="url(#g1)"/><text x="140" y="116" text-anchor="middle" font-size="16">✨</text>
-      <g class="bob"><rect x="195" y="18" width="105" height="44" rx="10" fill="#fff" stroke="#e1306c" stroke-width="3"/><text x="212" y="46" font-size="18">📸</text><rect x="236" y="32" width="52" height="5" rx="2" fill="#f9c5d8"/><rect x="236" y="43" width="38" height="5" rx="2" fill="#f9c5d8"/></g>
-      <g class="bob d2"><rect x="195" y="88" width="105" height="44" rx="10" fill="#fff" stroke="#1877f2" stroke-width="3"/><text x="212" y="116" font-size="18">👍</text><rect x="236" y="102" width="52" height="5" rx="2" fill="#c3dafc"/><rect x="236" y="113" width="38" height="5" rx="2" fill="#c3dafc"/></g>
-      <g class="bob d3"><rect x="195" y="158" width="105" height="44" rx="10" fill="#fff" stroke="#0a66c2" stroke-width="3"/><text x="212" y="186" font-size="18">💼</text><rect x="236" y="172" width="52" height="5" rx="2" fill="#bcd6ef"/><rect x="236" y="183" width="38" height="5" rx="2" fill="#bcd6ef"/></g>
-    </svg>
+  <header class="masthead">
+    <a class="brand" href="/">StorySpark</a>
+    <p class="masthead-note">A writing studio for neighborhood nonprofits</p>
   </header>
 
-  <!-- How it works -->
-  <section class="steps">
-    <div class="step"><div class="icon">💛</div><h4>Built for your mission</h4><p>Every post includes your donate link</p></div>
-    <div class="step"><div class="icon">✍️</div><h4>Share a moment</h4><p>One sentence about your week</p></div>
-    <div class="step"><div class="icon">🚀</div><h4>Post everywhere</h4><p>3 posts, ready to copy</p></div>
+  <section class="intro">
+    <p class="eyebrow">Astoria Food Pantry · Season of Giving</p>
+    <h1>One week at the pantry.<br />Three posts, ready to publish.</h1>
+    <p class="lede">Name the need or tell the story. StorySpark writes updates with a real donate link for the three places your neighbors already are.</p>
+    <ul class="platforms" aria-label="Supported platforms">
+      <li class="instagram">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9C2.4 3.9 3.9 2.3 7.1 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.2 0-3.5 0-4.8.1-2.2.1-3.3 1.2-3.4 3.4-.1 1.2-.1 1.6-.1 4.5s0 3.3.1 4.5c.1 2.2 1.2 3.3 3.4 3.4 1.2.1 1.6.1 4.8.1s3.5 0 4.8-.1c2.2-.1 3.3-1.2 3.4-3.4.1-1.2.1-1.6.1-4.5s0-3.3-.1-4.5c-.1-2.2-1.2-3.3-3.4-3.4-1.3-.1-1.6-.1-4.8-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 1.8a3.1 3.1 0 1 0 0 6.2 3.1 3.1 0 0 0 0-6.2zm6.2-3.3a1.2 1.2 0 1 1 0 2.3 1.2 1.2 0 0 1 0-2.3z"/></svg>
+        </span>
+        Instagram
+      </li>
+      <li class="facebook">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M24 12.1C24 5.5 18.6.1 12 .1S0 5.5 0 12.1c0 6 4.4 11 10.1 11.9v-8.4H7.1v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9v2.3h3.3l-.5 3.5h-2.8V24C19.6 23.1 24 18.1 24 12.1z"/></svg>
+        </span>
+        Facebook
+      </li>
+      <li class="linkedin">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.3 2.4 4.3 5.5v6.3zM5.3 7.4a2.1 2.1 0 1 1 0-4.1 2.1 2.1 0 0 1 0 4.1zM7.1 20.5H3.6V9h3.5v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.5C0 23.2.8 24 1.8 24h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+        </span>
+        LinkedIn
+      </li>
+    </ul>
   </section>
 
-  <main>
+  <main class="studio">
     <section class="panel">
-          <div id="orgCard" class="org-card"></div>
+      <div id="orgCard" class="org-card"></div>
 
-      <label for="story"><span class="num">1</span> What happened this week?</label>
-      <textarea id="story" rows="4" placeholder="Maria, age 9, read her first full book at our after-school program."></textarea>
+      <label for="mode"><span>01</span> What kind of post?</label>
+      <select id="mode">
+        <option value="need">What we need this week</option>
+        <option value="story">Share a story</option>
+      </select>
 
-      <label><span class="num">2</span> Pick a tone</label>
+      <div id="needFields">
+        <label for="items">Items running low</label>
+        <input id="items" placeholder="rice, canned beans, cereal" />
+        <label for="ranOut">What happened last distribution?</label>
+        <input id="ranOut" placeholder="Ran out of food at 10:05am Monday, about 30 neighbors turned away" />
+        <label for="dropoff">Drop-off address and hours</label>
+        <input id="dropoff" placeholder="25-82 Steinway St, Astoria. Saturdays 1-1:30pm" />
+      </div>
+
+      <div id="storyFields" class="hidden">
+        <label for="story">What happened this week?</label>
+        <textarea id="story" rows="5" placeholder="A volunteer delivered groceries to a senior who can't make it to the pantry."></textarea>
+        <label class="check"><input type="checkbox" id="consent" /> The person in this story agreed to be featured by name</label>
+      </div>
+
+      <label><span>02</span> Tone</label>
       <div id="toneChips" class="chips">
-        <button type="button" class="chip active" data-tone="Hopeful">🌱 Hopeful</button>
-        <button type="button" class="chip" data-tone="Fun">🎉 Fun</button>
-        <button type="button" class="chip" data-tone="Professional">💼 Professional</button>
-        <button type="button" class="chip" data-tone="Urgent">🚨 Urgent</button>
+        <button type="button" class="chip active" data-tone="Hopeful">Hopeful</button>
+        <button type="button" class="chip" data-tone="Fun">Fun</button>
+        <button type="button" class="chip" data-tone="Professional">Professional</button>
+        <button type="button" class="chip" data-tone="Urgent">Urgent</button>
       </div>
       <select id="tone" class="hidden">
         <option>Hopeful</option><option>Fun</option><option>Professional</option><option>Urgent</option>
       </select>
 
-      <button id="generateBtn" class="primary" type="button">✨ Spark my posts</button>
+      <button id="generateBtn" class="primary" type="button">Write the posts</button>
       <p id="status"></p>
     </section>
-
-    <section id="results" class="results"></section>
   </main>
 
-  <footer>Made with ❤️ by Team 14 · Powered by Claude + Every.org</footer>
+  <section id="results" class="results"></section>
+
+  <footer>
+    <span>StorySpark</span>
+    <span>Powered by Claude and Every.org</span>
+  </footer>
 
   <script src="script.js"></script>
 </body>
