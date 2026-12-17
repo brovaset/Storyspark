@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StorySpark</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>✨ StorySpark</h1>
+    <p>Turn one nonprofit story into 3 ready-to-post updates, each with a donate link.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <label for="orgSearch">1. Find your nonprofit</label>
+      <div class="row">
+        <input id="orgSearch" placeholder="e.g. City Harvest" />
+        <button id="findBtn" type="button">Find</button>
+      </div>
+      <div id="orgCard" class="org-card hidden"></div>
+
+      <label for="story">2. What happened this week?</label>
+      <textarea id="story" rows="4" placeholder="Maria, age 9, read her first full book at our after-school program."></textarea>
+
+      <label for="tone">3. Pick a tone</label>
+      <select id="tone">
+        <option>Hopeful</option>
+        <option>Fun</option>
+        <option>Professional</option>
+        <option>Urgent</option>
+      </select>
+
+      <button id="generateBtn" class="primary" type="button">Generate posts</button>
+      <p id="status"></p>
+    </section>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
