@@ -1,8 +1,8 @@
-// ✏️ Your nonprofit's info
+// Astoria Food Pantry info
 const org = {
-  name: "Your Nonprofit Name",
-  mission: "One sentence about what your nonprofit does.",
-  donateLink: "https://yournonprofit.org/donate",
+  name: "Astoria Food Pantry",
+  mission: "A neighbor-to-neighbor pantry in Queens, volunteer-run and donation-based, sharing free food, clothes, and books with 200+ people every week.",
+  donateLink: "https://www.astoriafoodpantry.org",
   logo: "",
 };
 
@@ -11,12 +11,14 @@ const $ = (id) => document.getElementById(id);
 $("orgCard").innerHTML =
   `${org.logo ? `<img src="${org.logo}" alt="">` : ""}<div><strong>${org.name}</strong> ✅<p>${org.mission}</p></div>`;
 
+// Backup posts in case the AI breaks during the demo
 const FAKE_POSTS = {
-  instagram: `🥫 This week we packed 200 meals for local families! 💛 Thank you to every volunteer. #CommunityLove #EndHunger #Nonprofit #GiveBack #NYC\n\n${org.donateLink}`,
-  facebook: `This week our volunteers packed 200 meals for families in our neighborhood. Every bag means one less worry for a parent. Want to help us do even more? Donate or share this post today.\n\n${org.donateLink}`,
-  linkedin: `Impact update: our team and volunteers packed 200 meals for local families this week. Community support makes this work possible.\n\n${org.donateLink}`,
+  instagram: `🎁 What a week in Astoria! Our volunteers packed fresh food for 200+ neighbors, and our Holiday Toy Drive is bringing gifts to local kids 💛 #AstoriaFoodPantry #Queens #MutualAid #HolidayGiving #NeighborsHelpingNeighbors\n\n${org.donateLink}`,
+  facebook: `This week our volunteers packed bags of fresh food for over 200 neighbors, and our Holiday Toy Drive is collecting gifts so local kids have something to open this year. Everything we do is powered by neighbors like you. Want to help? Donate, volunteer, or share this post.\n\n${org.donateLink}`,
+  linkedin: `Impact update from Astoria Food Pantry: this week our volunteer team provided fresh food to 200+ community members and kicked off our annual Holiday Toy Drive. Our work is fully community-funded and volunteer-run. If your team is looking for a local cause to support this season, we would love to connect.\n\n${org.donateLink}`,
 };
 
+// Tone chips
 document.querySelectorAll(".chip").forEach((chip) => {
   chip.addEventListener("click", () => {
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
@@ -25,6 +27,7 @@ document.querySelectorAll(".chip").forEach((chip) => {
   });
 });
 
+// Generate posts
 $("generateBtn").addEventListener("click", async () => {
   const story = $("story").value.trim();
   if (!story) return ($("status").textContent = "Type a story first! ✍️");
@@ -37,7 +40,13 @@ $("generateBtn").addEventListener("click", async () => {
     const res = await fetch("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ story, tone: $("tone").value, orgName: org.name, mission: org.mission, donateLink: org.donateLink }),
+      body: JSON.stringify({
+        story,
+        tone: $("tone").value,
+        orgName: org.name,
+        mission: org.mission,
+        donateLink: org.donateLink,
+      }),
     });
     if (!res.ok) throw new Error();
     showPosts(await res.json());
@@ -49,6 +58,7 @@ $("generateBtn").addEventListener("click", async () => {
   }
 });
 
+// Show the 3 post cards
 function showPosts(posts) {
   const platforms = [
     ["instagram", "📸 Instagram", "♡  💬  ↗"],
